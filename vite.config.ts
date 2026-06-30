@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { resolve } from 'path';
+import { fileURLToPath } from 'url';
 
 export default defineConfig({
   plugins: [react()],
@@ -9,10 +9,9 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: {
       input: {
-        popup: resolve(__dirname, 'src/popup/index.html'),
-        settings: resolve(__dirname, 'src/settings/index.html'),
-        background: resolve(__dirname, 'src/background/index.ts'),
-        content: resolve(__dirname, 'src/content/index.ts'),
+        popup: fileURLToPath(new URL('./src/popup/index.html', import.meta.url)),
+        settings: fileURLToPath(new URL('./src/settings/index.html', import.meta.url)),
+        background: fileURLToPath(new URL('./src/background/index.ts', import.meta.url)),
       },
       output: {
         entryFileNames: '[name].js',
