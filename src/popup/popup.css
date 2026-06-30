@@ -1,0 +1,295 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  min-height: 500px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f0f0f;
+  color: #e5e5e5;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e1e1e;
+  background: #141414;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.clip-count {
+  font-size: 11px;
+  color: #666;
+  background: #1e1e1e;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.settings-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.settings-btn:hover {
+  color: #999;
+}
+
+/* Clip button */
+.clip-btn-container {
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.clip-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clip-btn:hover {
+  opacity: 0.9;
+}
+
+.clip-btn:active {
+  transform: scale(0.98);
+}
+
+.clip-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Search */
+.search-container {
+  padding: 10px 16px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: #e5e5e5;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: #6366f1;
+}
+
+.search-input::placeholder {
+  color: #555;
+}
+
+/* Clip list */
+.clip-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 380px;
+}
+
+.clip-card {
+  padding: 12px 16px;
+  border-bottom: 1px solid #1a1a1a;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.clip-card:hover {
+  background: #1a1a1a;
+}
+
+.clip-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clip-favicon {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.clip-card-summary {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.clip-card-summary li {
+  margin-bottom: 2px;
+  list-style: none;
+  position: relative;
+  padding-left: 10px;
+}
+
+.clip-card-summary li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #6366f1;
+}
+
+.clip-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.clip-tag {
+  font-size: 10px;
+  color: #888;
+  background: #1e1e1e;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.clip-card-meta {
+  font-size: 10px;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #555;
+}
+
+.empty-state-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.empty-state-text {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #333;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* No API key state */
+.no-key {
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.no-key h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #e5e5e5;
+}
+
+.no-key p {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.no-key button {
+  padding: 8px 20px;
+  background: #6366f1;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.no-key button:hover {
+  background: #5558e0;
+}
+
+/* Scrollbar */
+.clip-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.clip-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clip-list::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
